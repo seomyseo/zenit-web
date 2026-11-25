@@ -47,7 +47,7 @@ test.describe("POST /api/contact", () => {
   // Las pruebas de API no dependen del navegador: basta con un proyecto.
   test.skip(({ isMobile }) => isMobile, "basta con un proyecto");
 
-  test("envía el correo a mercadeo con Reply-To del visitante", async ({ request }) => {
+  test("envía el correo a contacto@lefre.com.ve con Reply-To del visitante", async ({ request }) => {
     const name = `Envio ${Date.now()}`;
     const response = await post(request, valid(name));
     expect(response.status()).toBe(200);
@@ -55,7 +55,7 @@ test.describe("POST /api/contact", () => {
 
     const mail = await findMail(request, name);
     expect(mail).toBeDefined();
-    expect(mail!.to).toEqual(["mercadeo@lefre.com.ve"]);
+    expect(mail!.to).toEqual(["contacto@lefre.com.ve"]);
     expect(mail!.from).toBe("web@lefre.com.ve");
     expect(mail!.headers["reply-to"]).toContain("compras@ejemplo.com");
     expect(mail!.headers.subject).toBe("Nuevo contacto Zenit: Ferretería La Prueba (Valencia)");
@@ -136,7 +136,7 @@ test.describe("POST /api/contact", () => {
     // Asunto en una sola línea: el salto de línea no inyecta una cabecera Bcc.
     expect(mail!.headers.subject).not.toMatch(/[\r\n]/);
     expect(mail!.headers.bcc).toBeUndefined();
-    expect(mail!.to).toEqual(["mercadeo@lefre.com.ve"]);
+    expect(mail!.to).toEqual(["contacto@lefre.com.ve"]);
   });
 
   test("si el SMTP falla, responde un error genérico", async ({ request }) => {

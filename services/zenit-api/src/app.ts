@@ -11,7 +11,7 @@ import { buildContactEmail, type ContactEmail } from "./email";
 import { clientIp, createRateLimiter } from "./rate-limit";
 
 /**
- * Servicio de contacto: POST /api/contact → correo a mercadeo. Sin base de datos y sin
+ * Servicio de contacto: POST /api/contact → correo a contacto@lefre.com.ve. Sin base de datos y sin
  * guardar nada: valida, arma el correo y lo envía. Errores genéricos hacia el cliente y
  * logs sin datos personales (ni teléfonos, ni correos, ni IP).
  */

@@ -43,7 +43,7 @@ export default defineConfig({
         SMTP_HOST: "127.0.0.1",
         SMTP_PORT: "2525",
         MAIL_FROM: "Sitio Zenit <web@lefre.com.ve>",
-        MAIL_TO: "mercadeo@lefre.com.ve",
+        MAIL_TO: "contacto@lefre.com.ve",
         RATE_LIMIT_MAX: String(TEST_RATE_LIMIT_MAX),
       },
     },

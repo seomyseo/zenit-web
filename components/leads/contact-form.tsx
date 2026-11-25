@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Formulario de contacto. Envía a POST /api/contact (servicio zenit-api), que manda un
- * correo a mercadeo. Aislado: para cambiar el destino (webhook, CRM) basta con cambiar
+ * correo a contacto@lefre.com.ve. Aislado: para cambiar el destino (webhook, CRM) basta con cambiar
  * el servicio o CONTACT_ENDPOINT, sin tocar la página.
  *
  * `fallback` es lo que se muestra si el envío falla (el botón de WhatsApp): se recibe

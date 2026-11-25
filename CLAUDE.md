@@ -7,7 +7,7 @@ Sitio de marca de **Zenit**, marca propia de Inversiones Lefre (mayorista de fer
 
 ## Alcance de esta fase
 
-**Sitio estático con un único servicio de servidor: el envío del formulario de contacto por correo.** Esta fase publica la web de marca y el catálogo informativo. El sitio sigue siendo `output: "export"` servido por nginx; el formulario de contacto envía un correo a `mercadeo@lefre.com.ve` a través de un contenedor pequeño aparte (`zenit-api`, ver "Captación"). Quedan fuera por ahora, y no se implementan hasta que se indique: webhook de n8n, automatizaciones, base de datos y cualquier otro proceso de servidor. Canales de contacto: formulario por correo y botón de WhatsApp. El sitio está **indexable** en producción (ver "Seguridad").
+**Sitio estático con un único servicio de servidor: el envío del formulario de contacto por correo.** Esta fase publica la web de marca y el catálogo informativo. El sitio sigue siendo `output: "export"` servido por nginx; el formulario de contacto envía un correo a `contacto@lefre.com.ve` a través de un contenedor pequeño aparte (`zenit-api`, ver "Captación"). Quedan fuera por ahora, y no se implementan hasta que se indique: webhook de n8n, automatizaciones, base de datos y cualquier otro proceso de servidor. Canales de contacto: formulario por correo y botón de WhatsApp. El sitio está **indexable** en producción (ver "Seguridad").
 
 ## Stack
 
@@ -92,9 +92,9 @@ Industrial, técnica y sobria: fondos blancos y negros con el verde como acento,
 
 ## Captación (formulario por correo + WhatsApp)
 - **Botón de WhatsApp:** CTA con mensaje precargado (por ejemplo, "Soy ferretero de [ciudad] y quiero distribuir Zenit"), usando `NEXT_PUBLIC_WHATSAPP_URL` (`https://wa.me/584244721107`). En las fichas, el mensaje incluye el producto y su código.
-- **Formulario de contacto** en la sección de contacto: nombre, empresa, ciudad, teléfono, correo, producto de interés (opcional) y consentimiento. Envía un correo a `mercadeo@lefre.com.ve`. Se restaura desde el commit `9177559` y se cambia el destino: en lugar del webhook de n8n, envío por SMTP.
+- **Formulario de contacto** en la sección de contacto: nombre, empresa, ciudad, teléfono, correo, producto de interés (opcional) y consentimiento. Envía un correo a `contacto@lefre.com.ve`. Se restaura desde el commit `9177559` y se cambia el destino: en lugar del webhook de n8n, envío por SMTP.
 - **Servicio de envío:** contenedor Node pequeño `zenit-api`, aparte del contenedor nginx. Traefik lo enruta con `Host(zenit.com.ve) && PathPrefix(/api/)`. El sitio estático no cambia.
-  - Variables de ejecución (no de build), solo en el `.env` del servidor: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `MAIL_TO=mercadeo@lefre.com.ve`.
+  - Variables de ejecución (no de build), solo en el `.env` del servidor: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `MAIL_TO=contacto@lefre.com.ve`.
   - **`MAIL_FROM` debe ser una dirección de un dominio con correo propio (por ejemplo, `lefre.com.ve`), no `@zenit.com.ve`**: ese dominio no tiene correo ni SPF/DKIM y los mensajes caerían en spam. Poner el correo del visitante en `Reply-To`.
   - Validación con Zod en servidor, honeypot, límite de intentos por IP, tamaño máximo del cuerpo, escape de todo el contenido del correo (sin HTML sin sanear) y errores genéricos hacia el cliente.
   - Si el envío falla, el formulario muestra un mensaje claro y ofrece el botón de WhatsApp como alternativa.
@@ -111,7 +111,7 @@ Industrial, técnica y sobria: fondos blancos y negros con el verde como acento,
 - **Indexación controlada:** `NEXT_PUBLIC_SITE_INDEXABLE`. En producción vale `true` (sitio indexable, `robots.txt` abierto con enlace al sitemap, `sitemap.xml` publicado). Si vale `false` (entornos de prueba), todas las páginas llevan `<meta name="robots" content="noindex, nofollow">`, `robots.txt` devuelve `Disallow: /` y no se publica el sitemap. El valor por defecto del código sigue siendo `false`, para que un entorno nuevo nunca se indexe por accidente. Al ser estático, es una variable de build: hay que reconstruir la imagen para cambiarla.
 - Cabeceras de seguridad en la configuración de nginx (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` o CSP) y HTTPS forzado desde Traefik.
 - Servicio `zenit-api`: credenciales SMTP solo en variables de entorno del servidor, nunca en el repositorio ni en el build; contenedor sin puertos publicados, ejecutado como usuario sin privilegios; nunca devolver detalles internos en los errores; no registrar en logs teléfonos ni correos.
-- Datos personales: el formulario lleva casilla de consentimiento y no se guarda nada en el servidor; el único destino es el correo de mercadeo.
+- Datos personales: el formulario lleva casilla de consentimiento y no se guarda nada en el servidor; el único destino es el correo contacto@lefre.com.ve.
 
 ## No hacer
 - No cambiar logo, colores ni tipografías de marca por gusto propio.

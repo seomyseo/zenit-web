@@ -1,7 +1,7 @@
 import type { ContactInput } from "@/lib/contact/schema";
 
 /**
- * Correo para mercadeo a partir de un contacto ya validado. Todo el contenido que viene
+ * Correo para contacto@lefre.com.ve a partir de un contacto ya validado. Todo el contenido que viene
  * del visitante se escapa en HTML y se limpia de saltos de línea en el asunto.
  */
 

@@ -23,13 +23,13 @@ Precios, login, carrito, filtros, buscador, blog, multi-idioma, feed de Instagra
 | `/` | Home: todas las secciones de la sección 4 |
 | `/productos` | Catálogo completo (mismo componente de grilla que la home) |
 | `/productos/[slug]` | Ficha de producto (11 páginas, generadas estáticamente) |
-| `/api/contact` | POST del formulario de contacto → correo a mercadeo. Lo atiende el contenedor `zenit-api`, no el sitio estático (sección 7) |
+| `/api/contact` | POST del formulario de contacto → correo a contacto@lefre.com.ve. Lo atiende el contenedor `zenit-api`, no el sitio estático (sección 7) |
 | `/sitemap.xml`, `/robots.txt` | SEO |
 
 ## 3. Decisiones de arquitectura
 
 1. **Productos como archivos, no como base de datos.** `content/products/<slug>.json`, validados con Zod en el build. Son 11 productos y se añade quizás uno al año. El mismo esquema se mapea a una tabla de Postgres cuando llegue la Fase 3 (sync con el ERP Xenx).
-2. **Sin base de datos por ahora.** Los contactos se envían por correo a mercadeo (sección 7); el webhook de n8n llega en la fase de automatizaciones. La base de datos llega con la Fase 3; el formato del lead ya está pensado para pasar luego a una tabla compartida con lefre.com.ve.
+2. **Sin base de datos por ahora.** Los contactos se envían por correo a contacto@lefre.com.ve (sección 7); el webhook de n8n llega en la fase de automatizaciones. La base de datos llega con la Fase 3; el formato del lead ya está pensado para pasar luego a una tabla compartida con lefre.com.ve.
 3. **Despliegue:** Docker + Traefik en el VPS de Hostinger, como el resto del proyecto.
 
 ## 4. Secciones de la home (en este orden)
@@ -133,7 +133,7 @@ Sin precios en ningún lugar.
 
 - **Campos:** nombre, empresa, ciudad, teléfono, email, mensaje (opcional, máx. 1000 caracteres) y consentimiento. Si se llega desde una ficha (`/?producto=<erpCode>#contacto`), el mensaje se precarga con "Me interesa: <producto>." y el código viaja en `product_interest` (producto de interés, opcional).
 - **`POST /api/contact`** (`services/zenit-api`): validación con Zod en servidor, honeypot, límite de intentos por IP, tamaño máximo del cuerpo, escape de todo el contenido del correo y errores genéricos. No guarda nada.
-- **Envío:** correo por SMTP (nodemailer) a `MAIL_TO=mercadeo@lefre.com.ve`, desde `MAIL_FROM` (un dominio con correo propio, no @zenit.com.ve) y con el correo del visitante en `Reply-To`. Si falla, el formulario muestra un error claro y el botón de WhatsApp como alternativa.
+- **Envío:** correo por SMTP (nodemailer) a `MAIL_TO=contacto@lefre.com.ve`, desde `MAIL_FROM` (un dominio con correo propio, no @zenit.com.ve) y con el correo del visitante en `Reply-To`. Si falla, el formulario muestra un error claro y el botón de WhatsApp como alternativa.
 - **WhatsApp:** botón con mensaje precargado (`NEXT_PUBLIC_WHATSAPP_URL`, https://wa.me/584244721107) en la sección de contacto, las fichas (con producto y código) y el footer. Instagram queda solo como enlace de redes.
 - Variables de entorno documentadas en `.env.example`: las del sitio son de build; las de SMTP son de ejecución y solo las lee `zenit-api`.
 

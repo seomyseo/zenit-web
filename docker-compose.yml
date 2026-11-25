@@ -61,7 +61,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
       MAIL_FROM: ${MAIL_FROM:-}
-      MAIL_TO: ${MAIL_TO:-mercadeo@lefre.com.ve}
+      MAIL_TO: ${MAIL_TO:-contacto@lefre.com.ve}
     # Endurecimiento: usuario sin privilegios (en la imagen), sistema de archivos de
     # solo lectura, sin capacidades de Linux y con memoria limitada.
     read_only: true

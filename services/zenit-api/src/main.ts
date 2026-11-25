@@ -20,7 +20,7 @@ const envSchema = z
     SMTP_PASS: optional(z.string().optional()),
     /** Remitente de un dominio con correo propio (p. ej. @lefre.com.ve), nunca @zenit.com.ve. */
     MAIL_FROM: z.string().trim().min(3),
-    MAIL_TO: optional(z.string().trim().default("mercadeo@lefre.com.ve")),
+    MAIL_TO: optional(z.string().trim().default("contacto@lefre.com.ve")),
     PORT: optional(z.coerce.number().int().default(3001)),
     RATE_LIMIT_MAX: optional(z.coerce.number().int().min(1).default(5)),
     RATE_LIMIT_WINDOW_MINUTES: optional(z.coerce.number().min(1).default(10)),

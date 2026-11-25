@@ -3,7 +3,7 @@
 Sitio de marca de **Zenit** (marca de Inversiones Lefre). Dos contenedores detrás del **Traefik** del VPS:
 
 - **`zenit-web`**: Next.js exportado como sitio **estático** (`out/`), servido con **nginx**.
-- **`zenit-api`**: servicio Node mínimo con una sola función. Recibe el formulario de contacto (`POST /api/contact`) y lo envía por correo (SMTP) a `mercadeo@lefre.com.ve`. No guarda nada.
+- **`zenit-api`**: servicio Node mínimo con una sola función. Recibe el formulario de contacto (`POST /api/contact`) y lo envía por correo (SMTP) a `contacto@lefre.com.ve`. No guarda nada.
 
 Además del formulario, el contacto tiene un botón de WhatsApp con mensaje precargado ([`components/leads/lead-cta.tsx`](components/leads/lead-cta.tsx)). Sin base de datos.
 
@@ -87,9 +87,9 @@ No se crea otro Traefik: este proyecto solo añade dos contenedores con etiqueta
 | `SMTP_PORT` | `587` | 587 (STARTTLS, obligatorio si hay usuario) o 465 (TLS directo). |
 | `SMTP_USER` / `SMTP_PASS` | — | Credenciales. Van juntas. Si la clave tiene `$`, entre comillas simples: `SMTP_PASS='abc$123'`. |
 | `MAIL_FROM` | `"Sitio Zenit <usuario@lefre.com.ve>"` | Remitente. **Debe ser de un dominio con correo propio (@lefre.com.ve), nunca @zenit.com.ve**: ese dominio no tiene correo ni SPF/DKIM y caería en spam. Obligatoria. |
-| `MAIL_TO` | `mercadeo@lefre.com.ve` | Destino de los formularios. |
+| `MAIL_TO` | `contacto@lefre.com.ve` | Destino de los formularios. |
 
-El correo del visitante va en `Reply-To`: "Responder" desde el buzón de mercadeo le escribe a él. Si falta `SMTP_HOST` o `MAIL_FROM`, `zenit-api` se detiene con un mensaje claro en `docker compose logs zenit-api`. El resto del sitio sigue funcionando y el formulario ofrece WhatsApp.
+El correo del visitante va en `Reply-To`: "Responder" desde el buzón contacto@lefre.com.ve le escribe a él. Si falta `SMTP_HOST` o `MAIL_FROM`, `zenit-api` se detiene con un mensaje claro en `docker compose logs zenit-api`. El resto del sitio sigue funcionando y el formulario ofrece WhatsApp.
 
 ### ⚠️ Antes del primer despliegue: bajar la página provisional
 
@@ -130,7 +130,7 @@ curl -sI https://zenit.com.ve/sitemap.xml           # producción: 200
 curl -s  https://zenit.com.ve/api/health            # {"ok":true,"status":"up"}
 ```
 
-Después, enviar el formulario una vez desde el sitio y confirmar que el correo llega a `mercadeo@lefre.com.ve` (revisar también la carpeta de spam la primera vez).
+Después, enviar el formulario una vez desde el sitio y confirmar que el correo llega a `contacto@lefre.com.ve` (revisar también la carpeta de spam la primera vez).
 
 El primer certificado puede tardar unos segundos; si da error de TLS, revisar los logs del Traefik (`docker logs <contenedor-traefik> --tail=100`) y que el DNS no tenga proxy de Cloudflare.
 

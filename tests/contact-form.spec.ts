@@ -53,7 +53,7 @@ test.describe("formulario de contacto", () => {
 
     const mail = await findMail(request, name);
     expect(mail).toBeDefined();
-    expect(mail!.to).toEqual(["mercadeo@lefre.com.ve"]);
+    expect(mail!.to).toEqual(["contacto@lefre.com.ve"]);
     expect(mail!.headers["reply-to"]).toContain("ventas@ejemplo.com");
     expect(mail!.text).toContain("Producto de interés: 0021-0320");
     expect(mail!.text).toContain("Me interesa: Bomba sumergible solar de cobre 1/2 HP con 2 paneles.");

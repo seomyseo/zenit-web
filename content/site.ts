@@ -173,7 +173,7 @@ export const site = {
       product_interest: "Revisa el producto de interés.",
       consent: "Debes aceptar que Inversiones Lefre te contacte.",
     },
-    consent: "Al enviar, aceptas que Inversiones Lefre te contacte. Tus datos solo se envían por correo a nuestro equipo de mercadeo.",
+    consent: "Al enviar, aceptas que Inversiones Lefre te contacte. Tus datos solo se envían por correo a Inversiones Lefre.",
     submit: "Enviar solicitud",
     sending: "Enviando…",
     success: {
