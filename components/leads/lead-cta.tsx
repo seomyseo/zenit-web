@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
+import type { WhatsappOrigin } from "@/lib/analytics";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,8 @@ import { cn } from "@/lib/utils";
  * Botón de WhatsApp con mensaje precargado (NEXT_PUBLIC_WHATSAPP_URL, https://wa.me/58…).
  * Aparece en la sección de contacto, en las fichas, en el footer y como alternativa
  * cuando el formulario no puede enviar. Aislado para cambiar el canal sin tocar a quien lo usa.
+ * data-lead-origin y data-erp-code alimentan el evento whatsapp_click de GA4
+ * (components/analytics/google-analytics.tsx).
  */
 
 /** Enlace wa.me con el texto precargado (espacios como %20, que es lo que documenta WhatsApp). */
@@ -24,6 +27,10 @@ export function productLeadMessage(product: { name: string; erpCode: string }): 
 }
 
 type LeadCtaProps = {
+  /** Dónde está el botón (evento whatsapp_click de GA4). */
+  origin: WhatsappOrigin;
+  /** Código ERP del producto, solo en las fichas (evento whatsapp_click). */
+  erpCode?: string;
   /** Mensaje precargado. Por defecto, el genérico de distribución. */
   message?: string;
   /** Texto del botón. Por defecto, "Escríbenos por WhatsApp". */
@@ -33,7 +40,14 @@ type LeadCtaProps = {
   className?: string;
 };
 
-export function LeadCta({ message = site.leadForm.message, label, variant = "solid", className }: LeadCtaProps) {
+export function LeadCta({
+  origin,
+  erpCode,
+  message = site.leadForm.message,
+  label,
+  variant = "solid",
+  className,
+}: LeadCtaProps) {
   return (
     <Button
       asChild
@@ -47,7 +61,14 @@ export function LeadCta({ message = site.leadForm.message, label, variant = "sol
         className,
       )}
     >
-      <a href={whatsappHref(message)} target="_blank" rel="noopener" data-lead-channel="whatsapp">
+      <a
+        href={whatsappHref(message)}
+        target="_blank"
+        rel="noopener"
+        data-lead-channel="whatsapp"
+        data-lead-origin={origin}
+        data-erp-code={erpCode}
+      >
         <MessageCircle aria-hidden="true" />
         {label ?? site.leadForm.whatsapp}
         <span className="sr-only">{site.header.newTab}</span>

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
@@ -53,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
         </MotionProvider>
+        {/* GA4 solo si hay ID (variable de build). Sin ID no se carga nada de Google. */}
+        {publicEnv.NEXT_PUBLIC_GA_ID ? <GoogleAnalytics gaId={publicEnv.NEXT_PUBLIC_GA_ID} /> : null}
       </body>
     </html>
   );

@@ -161,7 +161,7 @@ export default async function ProductPage({ params }: PageProps<"/productos/[slu
           ) : null}
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <LeadCta message={productLeadMessage(product)} />
+            <LeadCta origin="ficha" erpCode={product.erpCode} message={productLeadMessage(product)} />
             {datasheet ? (
               <Button
                 asChild
@@ -269,7 +269,7 @@ export default async function ProductPage({ params }: PageProps<"/productos/[slu
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p className="text-lg font-semibold sm:text-xl">{t.ctaText}</p>
           <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <LeadCta message={productLeadMessage(product)} />
+            <LeadCta origin="ficha" erpCode={product.erpCode} message={productLeadMessage(product)} />
             <Link
               href={`/?producto=${product.erpCode}#contacto`}
               className="inline-flex min-h-10 items-center text-sm font-semibold text-zenit-white underline underline-offset-4 hover:text-zenit-white/85"

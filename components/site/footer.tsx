@@ -60,7 +60,7 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <LeadCta variant="inverted" />
+              <LeadCta origin="footer" variant="inverted" />
             </li>
           </ul>
         </div>

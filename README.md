@@ -43,6 +43,22 @@ pnpm start --api http://localhost:3001                    # sitio en :3000 con /
 
 Para cambiar el destino más adelante (webhook de n8n, CRM) se cambia `main.ts` (la función `send`) sin tocar el sitio.
 
+### Analítica (Google Analytics 4)
+
+Solo se activa si `NEXT_PUBLIC_GA_ID` tiene valor al compilar ([`components/analytics/google-analytics.tsx`](components/analytics/google-analytics.tsx)). Sin ID no hay ningún script ni petición a Google.
+
+- **Carga sin bloquear:** un stub de `gtag` de pocas líneas (`afterInteractive`) deja los eventos en cola, y `gtag.js` (~180 KB comprimido) se descarga con `lazyOnload`, cuando el navegador queda libre después de la carga. No está en el HTML inicial y no compite con el LCP.
+- **Páginas vistas:** las cuenta GA4 sola, también al navegar entre páginas (medición mejorada, "cambios de página según el historial").
+
+| Evento | Cuándo | Parámetros |
+| --- | --- | --- |
+| `whatsapp_click` | Clic en un botón de WhatsApp | `origin`: `contacto`, `ficha`, `footer` o `formulario` (la alternativa cuando falla el envío). `hero` está previsto, pero hoy el hero no tiene botón de WhatsApp. `erp_code`: solo en las fichas, p. ej. `0021-0320` |
+| `contact_form_submit` | Formulario enviado con éxito | `form_location`: `contacto`. `erp_code`: si se llegó desde una ficha |
+
+**Sin datos personales:** los eventos nunca llevan nombre, empresa, correo, teléfono, ciudad ni el texto del mensaje. Lo comprueban las pruebas, que revisan todo `dataLayer` después de enviar el formulario ([`tests/analytics.spec.ts`](tests/analytics.spec.ts); para correrlas: `NEXT_PUBLIC_GA_ID=G-TEST000000 pnpm build && pnpm test analytics`).
+
+En GA4 (Administrar → Definiciones personalizadas), registrar `origin`, `erp_code` y `form_location` como **dimensiones personalizadas de evento** para verlas en los informes, y marcar `whatsapp_click` y `contact_form_submit` como **eventos clave**.
+
 ### Íconos
 
 `pnpm assets:icons` genera `favicon.ico` (16/32/48), `icon.svg`, `apple-touch-icon.png`, `icon-192/512.png` y `manifest.webmanifest` en `public/`. Usa el águila del logo oficial (`public/brand/zenit-color.svg`), recortada a la cabeza y las franjas del ala, sin redibujar nada.
@@ -78,6 +94,7 @@ No se crea otro Traefik: este proyecto solo añade dos contenedores con etiqueta
 | `NEXT_PUBLIC_SITE_URL` | `https://zenit.com.ve` | URL canónica, sitemap, Open Graph. Obligatoria. |
 | `NEXT_PUBLIC_WHATSAPP_URL` | `https://wa.me/584244721107` | Botón de WhatsApp. Formato `https://wa.me/58XXXXXXXXXX`. Vacía: usa el número oficial fijado en `lib/env.ts`. |
 | `NEXT_PUBLIC_SITE_INDEXABLE` | `true` | `true`: indexable, `robots.txt` abierto con `Sitemap`, `sitemap.xml` publicado. Vacía o `false` (entornos de prueba): `noindex` en todas las páginas, `robots.txt` con `Disallow: /` y sin sitemap. |
+| `NEXT_PUBLIC_GA_ID` | `G-GVL46XX881` | Google Analytics 4. Vacía (entornos de prueba, desarrollo): no se carga ningún script de Google. Ver "Analítica". |
 
 **Formulario (`zenit-api`), de ejecución:** no entran en ninguna imagen. Tras cambiarlas basta `docker compose up -d zenit-api`.
 

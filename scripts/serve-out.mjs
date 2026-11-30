@@ -8,6 +8,7 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer, request as httpRequest } from "node:http";
 import path from "node:path";
+import { createGzip } from "node:zlib";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "out");
 const portArg = process.argv.indexOf("--port");
@@ -74,8 +75,16 @@ createServer((req, res) => {
   }
   const file = resolve(req.url ?? "/");
   const target = file ?? path.join(ROOT, "404.html");
-  res.writeHead(file ? 200 : 404, { "Content-Type": TYPES[path.extname(target)] ?? "application/octet-stream" });
-  createReadStream(target).pipe(res);
+  const type = TYPES[path.extname(target)] ?? "application/octet-stream";
+  // gzip para texto, como nginx (gzip on): así Lighthouse en local mide pesos reales.
+  const compress = /text|javascript|json|xml|svg|manifest/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
+  res.writeHead(file ? 200 : 404, {
+    "Content-Type": type,
+    ...(compress ? { "Content-Encoding": "gzip", Vary: "Accept-Encoding" } : {}),
+  });
+  const stream = createReadStream(target);
+  if (compress) stream.pipe(createGzip()).pipe(res);
+  else stream.pipe(res);
 }).listen(PORT, () => {
   console.log(`Sirviendo out/ en http://localhost:${PORT}${API ? ` (/api/ → ${API.origin})` : ""}`);
 });

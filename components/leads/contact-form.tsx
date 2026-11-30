@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 import {
   CONTACT_ENDPOINT,
   CONTACT_FIELD_MESSAGES,
@@ -129,6 +130,12 @@ export function ContactForm({
       });
       const body = (await response.json().catch(() => null)) as ContactResponse | null;
       if (response.ok && body?.ok) {
+        // GA4: solo el hecho del envío y, si se llegó desde una ficha, el código ERP.
+        // Nunca nombre, empresa, correo, teléfono, ciudad ni el mensaje.
+        trackEvent("contact_form_submit", {
+          form_location: "contacto",
+          erp_code: String(data.get("product_interest") ?? "") || undefined,
+        });
         setStatus("success");
         formRef.current?.reset();
         return;

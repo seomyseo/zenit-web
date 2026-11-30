@@ -46,7 +46,7 @@ export function LeadSection() {
 
             <div className="flex flex-col gap-3">
               <p className="max-w-xs text-sm text-zenit-black">{leadForm.aside.whatsappText}</p>
-              <LeadCta className="w-full sm:w-auto sm:self-start" />
+              <LeadCta origin="contacto" className="w-full sm:w-auto sm:self-start" />
             </div>
 
             <ul className="flex flex-col gap-3">
@@ -92,7 +92,7 @@ export function LeadSection() {
               <p className="text-sm text-zenit-gray">{leadForm.card.text}</p>
             </div>
             <FormDots />
-            <ContactForm products={products} fallback={<LeadCta variant="outline" />} />
+            <ContactForm products={products} fallback={<LeadCta origin="formulario" variant="outline" />} />
           </Reveal>
         </div>
       </div>
